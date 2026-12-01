@@ -6778,11 +6778,13 @@ public static class DevSelfTest
         var backupService = new BackupService(paths, backupDb);
 
         // 插入 3 条测试数据
-        backupClips.Add(new ClipItem
+        long alphaId = backupClips.Add(new ClipItem
         {
             Type = ClipType.Text, PreviewText = "backup-test-alpha", TextContent = "alpha content",
             ContentHash = "backup-hash-alpha", CreatedAt = DateTime.UtcNow,
         }, mergeDuplicates: false);
+        var backupTags = new SqliteTagStore(backupDb);
+        backupTags.Assign(alphaId, backupTags.Create("backup-tag", "#456789"));
         backupClips.Add(new ClipItem
         {
             Type = ClipType.Url, PreviewText = "https://example.com", TextContent = "https://example.com",
@@ -6835,6 +6837,11 @@ public static class DevSelfTest
         // 验证导入的数据
         var imported = restoreClips.Query(new ClipQuery { Take = 100 });
         Assert(imported.Count == 4, $"BKP-3: 恢复库应有 4 条（实际={imported.Count}）");
+        var restoredTags = new SqliteTagStore(restoreDb);
+        var restoredTag = restoredTags.List().Single(t => t.Name == "backup-tag");
+        long restoredAlphaId = imported.Single(item => item.ContentHash == "backup-hash-alpha").Id;
+        Assert(restoredTags.GetTagIds(restoredAlphaId).Contains(restoredTag.Id),
+            "BKP-3: 导入时应创建缺失的标签，并关联到恢复的记录");
 
         // 3b. 跨根 payload 重链：图片项的路径列必须指向恢复根下实际落地的文件（契约 §3.84）
         var importedImage = imported.FirstOrDefault(c => c.ContentHash == "backup-hash-image");

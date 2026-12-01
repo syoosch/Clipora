@@ -2,6 +2,15 @@
 
 本文件记录 Clipora 每个版本的变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。`0.x` 为 1.0 前的公开预览，功能可能随反馈调整。
 
+## [0.5.2] - 2026-12-02
+
+### 修复
+- 修复导入备份时，如果剪贴板记录使用了目标库中尚不存在的标签，整批导入会失败的问题。恢复记录时会一并创建标签并关联到记录。
+
+### 更新
+- 安装包内置的 SQLite 引擎更新至 3.53.4（SQLitePCLRaw.bundle_e_sqlite3 3.0.5），继续使用 Microsoft.Data.Sqlite 10.0.9 读写本地剪贴板历史。升级时可直接沿用已有历史和备份。
+- Windows x64 安装包随附 .NET 和 WPF 10.0.15 运行时。
+
 ## [0.5.1] - 2026-10-18
 
 ### 修复

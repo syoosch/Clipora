@@ -463,13 +463,11 @@ public sealed class BackupService : IBackupService
                             if (!tagNameMap.TryGetValue(tag.Name, out long existingTagId))
                             {
                                 using var newTagCmd = conn.CreateCommand();
-                                newTagCmd.CommandText = "INSERT INTO tags (Name,Color,SortOrder) VALUES ($n,$c,$so);";
+                                newTagCmd.CommandText = "INSERT INTO tags (Name,Color,SortOrder) VALUES ($n,$c,$so) RETURNING Id;";
                                 newTagCmd.Parameters.AddWithValue("$n", tag.Name);
                                 newTagCmd.Parameters.AddWithValue("$c", tag.Color);
                                 newTagCmd.Parameters.AddWithValue("$so", tag.SortOrder);
-                                newTagCmd.ExecuteNonQuery();
-                                existingTagId = Convert.ToInt64(new SqliteCommand(
-                                    "SELECT last_insert_rowid();", conn).ExecuteScalar());
+                                existingTagId = Convert.ToInt64(newTagCmd.ExecuteScalar());
                                 tagNameMap[tag.Name] = existingTagId;
                             }
 

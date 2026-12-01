@@ -143,13 +143,13 @@ if (-not $checksumText.Contains($hash) -or -not $checksumText.Contains($setupNam
 $releaseNotes = @"
 # Clipora v$version
 
-Clipora v$version fixes an installation failure when creating the bilingual uninstall shortcut. It includes the floating image windows, collapsible pinned group, and other improvements from v0.5.0.
+Clipora v$version fixes a backup import failure and updates the database engine and Windows desktop runtime included in the installer.
 
 ## What's new
 
-- Fixed Start Menu shortcut creation: the bilingual uninstall shortcut uses a valid file name, preventing the IPersistFile::Save failed (0x80070003) error during installation.
-- Added a packaging check for invalid characters in uninstall shortcut names so translated labels cannot accidentally create broken paths.
-- If an earlier installation stopped with this error, close that setup and run this installer again. There is no need to uninstall Clipora or delete clipboard history first.
+- Backups containing tags that are new to the destination can now be imported. Clipora creates the missing tags and restores their links to the imported entries.
+- Clipora now stores local history with SQLite 3.53.4. Install over your existing version to keep using your history and backups.
+- The installer includes the .NET and WPF 10.0.15 runtimes for Windows x64.
 
 ## Download
 
@@ -184,13 +184,13 @@ See the full [changelog](https://github.com/syoosch/Clipora/blob/main/CHANGELOG.
 
 # Clipora v$version（中文版）
 
-Clipora v$version 修复创建双语卸载快捷方式时导致的安装失败，并包含 v0.5.0 的悬浮图片、置顶分组收起及其他改进。
+Clipora v$version 修复备份导入失败的问题，并更新安装包随附的数据库引擎和 Windows 桌面运行时。
 
 ## 更新内容
 
-- 修复开始菜单快捷方式创建：双语卸载快捷方式改用合法文件名，避免安装过程中出现 IPersistFile::Save failed (0x80070003) 错误。
-- 打包时检查卸载快捷方式名称中的非法字符，防止翻译文案意外生成错误路径。
-- 如果先前安装遇到此错误，请关闭旧安装器后直接运行本安装包，无需先卸载 Clipora，也不用删除剪贴板历史。
+- 如果备份中的记录带有目标库里尚不存在的标签，现在也可以正常导入。Clipora 会创建缺失的标签，并将它们关联到恢复的记录。
+- Clipora 使用 SQLite 3.53.4 保存本地历史。覆盖安装后即可继续使用原有历史和备份。
+- Windows x64 安装包随附 .NET 和 WPF 10.0.15 运行时。
 
 ## 下载
 
